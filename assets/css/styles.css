@@ -1,0 +1,35 @@
+/* Власні доповнення до Tailwind (CDN). Підключається після Tailwind у index.html. */
+
+/* Прибираємо жовтий фон автозаповнення Chrome, щоб рамки станів (error/success) залишалися помітними */
+.field:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #fff inset;
+  transition: background-color 9999s ease-out 0s;
+}
+
+/* Плавна поява модального вікна успіху (клас flex додається скриптом при відкритті) */
+#successModal.flex {
+  animation: modal-fade 0.18s ease-out;
+}
+#successModal.flex #modalCard {
+  animation: modal-pop 0.18s ease-out;
+}
+@keyframes modal-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes modal-pop {
+  from { transform: translateY(8px) scale(0.98); }
+  to   { transform: none; }
+}
+
+/* Повага до налаштувань користувача: без анімацій, якщо ввімкнено «зменшити рух» */
+@media (prefers-reduced-motion: reduce) {
+  #successModal.flex,
+  #successModal.flex #modalCard {
+    animation: none;
+  }
+  * { transition-duration: 0.01ms !important; }
+}
+
+/* Поле textarea не розтягується за межі картки форми */
+textarea.field { resize: vertical; max-width: 100%; }
