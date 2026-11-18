@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Форма зворотного зв'язку | Ретро Авто</title>
+    <meta name="description" content="Залиште заявку на оренду ретро авто у Львові — ми зв'яжемося з вами протягом години." />
+    <link rel="icon" type="image/png" href="assets/images/logo-mark.png" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body class="min-h-screen bg-stone-100 text-stone-900 antialiased">
+    <main class="mx-auto flex min-h-screen max-w-3xl items-center px-4 py-8 sm:px-6">
+      <section class="w-full rounded-2xl bg-white p-5 shadow-lg sm:p-8" aria-labelledby="form-title">
+        <header class="mb-6 flex items-center gap-3">
+          <img src="assets/images/logo-mark.png" alt="" width="44" height="44" class="h-11 w-11" />
+          <div>
+            <h1 id="form-title" class="font-serif text-2xl font-bold text-stone-900">Залишити заявку</h1>
+            <p class="text-sm text-stone-600">Ретро Авто — оренда ретро-автомобілів у Львові</p>
+          </div>
+        </header>
+
+        <form id="feedbackForm" novalidate class="grid grid-cols-1 gap-5 md:grid-cols-2">
+          <div>
+            <label for="username" class="mb-1 block text-sm font-medium text-stone-800">Ім'я *</label>
+            <input type="text" id="username" name="username" autocomplete="name"
+              aria-describedby="nameError" aria-invalid="false"
+              class="field block min-h-12 w-full rounded-lg border-2 border-stone-300 px-3 py-2 text-base transition focus-visible:border-amber-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-700/25" />
+            <p id="nameError" class="mt-1 hidden text-sm text-red-700" role="alert"></p>
+          </div>
+
+          <div>
+            <label for="email" class="mb-1 block text-sm font-medium text-stone-800">Електронна пошта *</label>
+            <input type="email" id="email" name="email" autocomplete="email" inputmode="email"
+              aria-describedby="emailError" aria-invalid="false"
+              class="field block min-h-12 w-full rounded-lg border-2 border-stone-300 px-3 py-2 text-base transition focus-visible:border-amber-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-700/25" />
+            <p id="emailError" class="mt-1 hidden text-sm text-red-700" role="alert"></p>
+          </div>
+
+          <div>
+            <label for="phone" class="mb-1 block text-sm font-medium text-stone-800">Телефон *</label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel"
+              aria-describedby="phoneHint phoneError" aria-invalid="false"
+              class="field block min-h-12 w-full rounded-lg border-2 border-stone-300 px-3 py-2 text-base transition focus-visible:border-amber-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-700/25" />
+            <p id="phoneHint" class="mt-1 text-xs text-stone-600">Формат: +380XXXXXXXXX (можна почати з 0)</p>
+            <p id="phoneError" class="mt-1 hidden text-sm text-red-700" role="alert"></p>
+          </div>
+
+          <div>
+            <label for="topic" class="mb-1 block text-sm font-medium text-stone-800">Тема</label>
+            <select id="topic" name="topic"
+              class="block min-h-12 w-full rounded-lg border-2 border-stone-300 bg-white px-3 py-2 text-base focus-visible:border-amber-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-700/25">
+              <option>Весілля</option>
+              <option>Фотосесія</option>
+              <option>Ділова подія</option>
+              <option>Інше</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-2">
+            <label for="message" class="mb-1 block text-sm font-medium text-stone-800">Повідомлення *</label>
+            <textarea id="message" name="message" rows="4" maxlength="1000"
+              aria-describedby="messageError" aria-invalid="false"
+              class="field block w-full rounded-lg border-2 border-stone-300 px-3 py-2 text-base transition focus-visible:border-amber-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-700/25"></textarea>
+            <p id="messageError" class="mt-1 hidden text-sm text-red-700" role="alert"></p>
+          </div>
+
+          <div class="md:col-span-2">
+            <div class="flex items-start gap-3">
+              <input type="checkbox" id="agreement" name="agreement" aria-describedby="agreementError" aria-invalid="false"
+                class="mt-1 h-6 w-6 shrink-0 accent-amber-700 focus-visible:outline focus-visible:outline-4 focus-visible:outline-amber-700/40" />
+              <label for="agreement" class="text-sm text-stone-800">Погоджуюсь з політикою конфіденційності та обробкою персональних даних *</label>
+            </div>
+            <p id="agreementError" class="mt-1 hidden text-sm text-red-700" role="alert"></p>
+          </div>
+
+          <div class="md:col-span-2">
+            <button type="submit" id="submitBtn"
+              class="min-h-12 w-full rounded-lg bg-amber-800 px-6 py-3 text-base font-semibold text-white transition hover:bg-amber-900 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-700/40 md:w-auto">
+              Надіслати
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <!-- Модальне вікно успіху (імітація: даних на сервер не надсилаємо) -->
+    <div id="successModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4"
+      role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalText">
+      <div id="modalCard" class="w-full max-w-md rounded-2xl bg-white p-6 text-center shadow-2xl">
+        <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-green-100 text-2xl text-green-700" aria-hidden="true">✓</div>
+        <h2 id="modalTitle" class="font-serif text-xl font-bold">Дякуємо!</h2>
+        <p id="modalText" class="mt-2 text-stone-700">Форма успішно пройшла клієнтську валідацію. Демонстрація успішного надсилання — дані на сервер не передаються.</p>
+        <button id="closeModalBtn" type="button"
+          class="mt-5 min-h-12 rounded-lg bg-amber-800 px-6 py-2 font-semibold text-white hover:bg-amber-900 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-700/40">Закрити</button>
+      </div>
+    </div>
+
+    <script src="assets/js/validation.js"></script>
+  </body>
+</html>
